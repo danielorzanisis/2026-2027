@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica di Python — Prova A</title>
+<style>body {margin:0; font-family:Arial,sans-serif; color:#222; line-height:1.5; font-size:16px}
+main {max-width:850px;margin:30px 0;padding:0 24px}
+h1 {font-size:25px;border-bottom:2px solid #333;padding-bottom:8px}
+h2 {font-size:19px;margin-top:28px}
+.indicazioni {background:#f3f3f3;padding:15px;border-left:4px solid #555}
+.indicazioni p {margin-bottom:0}
+pre {background:#f5f5f5;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+code {font-family:Consolas,monospace;font-size:.92em}
+@page {size:A4;margin:16mm}
+@media print {body {font-size:11pt} main {max-width:none;margin:0;padding:0} article {break-inside:avoid} h1 {font-size:18pt} h2 {font-size:13pt;margin-top:18px}}</style>
+</head>
+<body><main>
+<h1>Verifica di Python</h1>
+<p><strong><a href="https://python-playground.com/" target="_blank">Apri Python</a> per scrivere ed eseguire il codice.</strong></p>
+<aside class="indicazioni"><strong>INDICAZIONI</strong><p>Scrivi lo pseudocodice come commenti nel compilatore. Usa i rientri per mostrare quali istruzioni appartengono a un ciclo o a una condizione.<br>
+Prova la funzione con l’esempio e con un caso a tua scelta, usando <code>print</code> fuori dalla funzione.</p></aside>
+<article><h2>Es. 1 — Controllare lo spazio sui PC (4 punti)</h2>
+<p><strong>Scrivi solo lo pseudocodice.</strong></p>
+<p>Prima di installare un aggiornamento, il tecnico del laboratorio deve sapere su quanti PC occorre liberare spazio.</p>
+<p>Progetta la funzione <code>pc_da_liberare(spazi_liberi, spazio_minimo)</code>. La lista <code>spazi_liberi</code> contiene i gigabyte liberi su ciascun PC. Restituisci il numero di PC con meno di <code>spazio_minimo</code> gigabyte liberi. Un PC con esattamente lo spazio richiesto è pronto per l’aggiornamento. Se la lista è vuota, restituisci <code>0</code>.</p>
+<pre><code># pc_da_liberare([12, 8, 10, 4, 20], 10) → 2</code></pre></article>
+<article><h2>Es. 2 — Riepilogare i ritardi in biblioteca (8 punti)</h2>
+<p><strong>Scrivi lo pseudocodice e il codice Python.</strong></p>
+<p>La biblioteca scolastica vuole confrontare i giorni di ritardo accumulati dalle classi nella restituzione dei libri.</p>
+<p>Scrivi la funzione <code>giorni_ritardo_per_classe(restituzioni)</code>. Ogni lista interna rappresenta una classe. Per ogni libro restituito, un numero positivo indica i giorni di ritardo, <code>0</code> indica una consegna puntuale e un numero negativo indica i giorni di anticipo.</p>
+<p>Somma soltanto i valori positivi. Restituisci una lista con il totale dei giorni di ritardo di ogni classe, nello stesso ordine delle liste in ingresso. Il totale di una classe senza ritardi è <code>0</code>, anche quando la sua lista è vuota.</p>
+<pre><code>restituzioni = [[2, -1, 0, 3], [0, -2], [4, 1], []]
+print(giorni_ritardo_per_classe(restituzioni))  # [5, 0, 5, 0]</code></pre></article>
+<article><h2>Es. 3 — Individuare aumenti improvvisi di temperatura (8 punti)</h2>
+<p><strong>Traduci lo pseudocodice fornito in Python.</strong></p>
+<p>In una serra, ogni sensore registra una temperatura all’ora. Il manutentore vuole sapere quale sensore ha rilevato un aumento improvviso e a quale lettura è successo.</p>
+<p>Scrivi la funzione <code>aumenti_improvvisi(temperature, soglia)</code>. Il parametro <code>temperature</code> è una matrice rettangolare. Ogni riga rappresenta un sensore e ogni colonna rappresenta un’ora di rilevazione. Tutti i sensori effettuano lo stesso numero di rilevazioni, quindi le righe hanno tutte la stessa lunghezza. La soglia è positiva e indica l’aumento minimo da segnalare.</p>
+<p>Per ogni lettura che supera la precedente dello stesso sensore di almeno <code>soglia</code> gradi, registra <code>[indice_sensore, indice_lettura]</code>. Gli indici partono da <code>0</code>. Se non ci sono segnalazioni, la funzione restituisce <code>[]</code>.</p>
+<p><strong>Pseudocodice</strong></p>
+<pre><code># Definisci la funzione con i parametri temperature e soglia
+#     Crea una lista vuota per le segnalazioni
+#     PER ogni indice delle righe, a partire da 0
+#         PER ogni indice delle colonne, dalla seconda fino all’ultima
+#             Calcola l’aumento sottraendo la lettura della colonna precedente
+#             dalla lettura della colonna corrente, sulla stessa riga
+#             SE l’aumento è maggiore o uguale alla soglia
+#                 Aggiungi [indice di riga, indice di colonna]
+#                 alla lista delle segnalazioni
+#     Restituisci la lista delle segnalazioni</code></pre>
+<pre><code>temperature = [
+    [18, 19, 22, 21, 25],
+    [20, 23, 22, 22, 21],
+    [17, 18, 19, 18, 17],
+]
+print(aumenti_improvvisi(temperature, 3))  # [[0, 2], [0, 4], [1, 1]]</code></pre>
+<p>La coppia <code>[0, 2]</code> indica che la terza lettura del primo sensore è salita di almeno 3 gradi rispetto alla seconda.</p></article>
+</main></body></html>
